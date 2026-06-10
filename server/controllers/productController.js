@@ -8,13 +8,23 @@ const Product = require('../models/Product');
 // @route   GET /api/products
 // @access  Public
 const getProducts = asyncHandler(async (req, res) => {
-  const keyword = req.query.keyword
-    ? {
-        name: { $regex: req.query.keyword, $options: 'i' },
-      }
-    : {};
+  const filter = {};
 
-  const products = await Product.find({ ...keyword });
+  if (req.query.keyword) {
+    filter.name = { $regex: req.query.keyword, $options: 'i' };
+  }
+
+  if (req.query.category) {
+    filter.category = req.query.category;
+  }
+
+  if (req.query.featured === 'true') {
+    filter.featured = true;
+  }
+
+  const products = await Product.find(filter)
+    .sort({ featured: -1, createdAt: -1 })
+    .lean();
   res.json(products);
 });
 
@@ -37,6 +47,11 @@ const getProductById = asyncHandler(async (req, res) => {
 const createProduct = asyncHandler(async (req, res) => {
   const { name, description, price, imageUrl, category, countInStock, featured } =
     req.body;
+
+  if (!name || typeof price !== 'number') {
+    res.status(400);
+    throw new Error('Name and price are required');
+  }
 
   const product = new Product({
     name,
@@ -69,13 +84,13 @@ const updateProduct = asyncHandler(async (req, res) => {
   const product = await Product.findById(req.params.id);
 
   if (product) {
-    product.name = name ?? product.name;
-    product.description = description ?? product.description;
-    product.price = price ?? product.price;
-    product.imageUrl = imageUrl ?? product.imageUrl;
-    product.category = category ?? product.category;
-    product.countInStock = countInStock ?? product.countInStock;
-    product.featured = featured ?? product.featured;
+    if (name !== undefined) product.name = name;
+    if (description !== undefined) product.description = description;
+    if (price !== undefined) product.price = price;
+    if (imageUrl !== undefined) product.imageUrl = imageUrl;
+    if (category !== undefined) product.category = category;
+    if (countInStock !== undefined) product.countInStock = countInStock;
+    if (featured !== undefined) product.featured = featured;
 
     const updated = await product.save();
     res.json(updated);
@@ -92,7 +107,7 @@ const deleteProduct = asyncHandler(async (req, res) => {
   const product = await Product.findById(req.params.id);
 
   if (product) {
-    await product.remove();
+    await product.deleteOne();
     res.json({ message: 'Product removed' });
   } else {
     res.status(404);

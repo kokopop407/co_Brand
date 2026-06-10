@@ -1,10 +1,8 @@
-// src/pages/RegisterPage.jsx
-// Simple registration form using the register thunk
-
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { toast } from 'react-hot-toast';
 import { register } from '../features/auth/authSlice';
-import { useNavigate } from 'react-router-dom';
 
 export default function RegisterPage() {
   const [name, setName] = useState('');
@@ -14,59 +12,45 @@ export default function RegisterPage() {
   const navigate = useNavigate();
   const { loading, error, userInfo } = useSelector((state) => state.auth);
 
-  const submitHandler = async (e) => {
-    e.preventDefault();
-    await dispatch(register({ name, email, password }));
+  useEffect(() => {
+    if (userInfo) navigate('/');
+  }, [navigate, userInfo]);
+
+  const submitHandler = (event) => {
+    event.preventDefault();
+    dispatch(register({ name, email, password }))
+      .unwrap()
+      .then(() => toast.success('Account created successfully!'))
+      .catch((message) => toast.error(message));
   };
 
-  // Redirect if already logged in
-  if (userInfo) {
-    navigate('/');
-  }
+  if (userInfo) return <Navigate to="/" replace />;
 
   return (
-    <div className="max-w-md mx-auto mt-8 p-4 border rounded">
-      <h2 className="text-2xl font-bold mb-4">Register</h2>
-      {error && <p className="text-red-600">{error}</p>}
-      <form onSubmit={submitHandler} className="space-y-4">
-        <div>
-          <label className="block mb-1">Name</label>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-            className="w-full border px-2 py-1"
-          />
+    <div className="form-card">
+      <h2 className="section-title">Create your account</h2>
+      <p className="muted">Join for faster checkout and order tracking.</p>
+      {error && <p className="alert" style={{ marginTop: '16px' }}>{error}</p>}
+      <form onSubmit={submitHandler}>
+        <div className="form-group">
+          <label htmlFor="register-name">Name</label>
+          <input id="register-name" type="text" value={name} onChange={(event) => setName(event.target.value)} required />
         </div>
-        <div>
-          <label className="block mb-1">Email</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            className="w-full border px-2 py-1"
-          />
+        <div className="form-group">
+          <label htmlFor="register-email">Email</label>
+          <input id="register-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
         </div>
-        <div>
-          <label className="block mb-1">Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            className="w-full border px-2 py-1"
-          />
+        <div className="form-group">
+          <label htmlFor="register-password">Password</label>
+          <input id="register-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
         </div>
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full bg-green-600 text-white py-2 rounded"
-        >
-          {loading ? 'Registering…' : 'Register'}
+        <button className="button button--primary" type="submit" disabled={loading} style={{ width: '100%', marginTop: '8px' }}>
+          {loading ? 'Creating account...' : 'Register'}
         </button>
       </form>
+      <p className="muted" style={{ marginTop: '16px' }}>
+        Already have an account? <Link to="/login">Sign in</Link>
+      </p>
     </div>
   );
 }

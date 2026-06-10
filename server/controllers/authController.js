@@ -12,26 +12,29 @@ const User = require('../models/User');
 const registerUser = asyncHandler(async (req, res) => {
   const { name, email, password } = req.body;
 
-  // simple validation
   if (!name || !email || !password) {
     res.status(400);
     throw new Error('Please provide name, email and password');
   }
 
-  // check if user exists
-  const userExists = await User.findOne({ email });
+  if (password.length < 6) {
+    res.status(400);
+    throw new Error('Password must be at least 6 characters');
+  }
+
+  const normalizedEmail = email.trim().toLowerCase();
+  const userExists = await User.findOne({ email: normalizedEmail });
   if (userExists) {
     res.status(400);
     throw new Error('User already exists');
   }
 
-  // hash password
   const salt = await bcrypt.genSalt(10);
   const hashedPassword = await bcrypt.hash(password, salt);
 
   const user = await User.create({
-    name,
-    email,
+    name: name.trim(),
+    email: normalizedEmail,
     password: hashedPassword,
   });
 
@@ -56,7 +59,12 @@ const registerUser = asyncHandler(async (req, res) => {
 const authUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
-  const user = await User.findOne({ email });
+  if (!email || !password) {
+    res.status(400);
+    throw new Error('Email and password are required');
+  }
+
+  const user = await User.findOne({ email: email.trim().toLowerCase() });
   if (user && (await bcrypt.compare(password, user.password))) {
     const token = generateToken(user._id);
     res.json({

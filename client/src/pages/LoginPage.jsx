@@ -1,10 +1,8 @@
-// src/pages/LoginPage.jsx
-// Simple login form that dispatches the login thunk
-
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { toast } from 'react-hot-toast';
 import { login } from '../features/auth/authSlice';
-import { useNavigate } from 'react-router-dom';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -13,49 +11,41 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const { loading, error, userInfo } = useSelector((state) => state.auth);
 
-  const submitHandler = async (e) => {
-    e.preventDefault();
-    await dispatch(login({ email, password }));
+  useEffect(() => {
+    if (userInfo) navigate('/');
+  }, [navigate, userInfo]);
+
+  const submitHandler = (event) => {
+    event.preventDefault();
+    dispatch(login({ email, password }))
+      .unwrap()
+      .then(() => toast.success('Welcome back!'))
+      .catch((message) => toast.error(message));
   };
 
-  // redirect if logged in
-  if (userInfo) {
-    navigate('/');
-  }
+  if (userInfo) return <Navigate to="/" replace />;
 
   return (
-    <div className="max-w-md mx-auto mt-8 p-4 border rounded">
-      <h2 className="text-2xl font-bold mb-4">Login</h2>
-      {error && <p className="text-red-600">{error}</p>}
-      <form onSubmit={submitHandler} className="space-y-4">
-        <div>
-          <label className="block mb-1">Email</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            className="w-full border px-2 py-1"
-          />
+    <div className="form-card">
+      <h2 className="section-title">Welcome back</h2>
+      <p className="muted">Sign in to save your cart and track orders.</p>
+      {error && <p className="alert" style={{ marginTop: '16px' }}>{error}</p>}
+      <form onSubmit={submitHandler}>
+        <div className="form-group">
+          <label htmlFor="login-email">Email</label>
+          <input id="login-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
         </div>
-        <div>
-          <label className="block mb-1">Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            className="w-full border px-2 py-1"
-          />
+        <div className="form-group">
+          <label htmlFor="login-password">Password</label>
+          <input id="login-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
         </div>
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full bg-blue-600 text-white py-2 rounded"
-        >
-          {loading ? 'Logging in…' : 'Login'}
+        <button className="button button--primary" type="submit" disabled={loading} style={{ width: '100%', marginTop: '8px' }}>
+          {loading ? 'Signing in...' : 'Login'}
         </button>
       </form>
+      <p className="muted" style={{ marginTop: '16px' }}>
+        New here? <Link to="/register">Create an account</Link>
+      </p>
     </div>
   );
 }

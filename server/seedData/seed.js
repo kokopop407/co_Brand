@@ -2,7 +2,7 @@
 // Seed script to populate the database with sample coffee products
 
 const mongoose = require('mongoose');
-const Product = require('../models/productModel');
+const Product = require('../models/Product');
 const Coupon = require('../models/couponModel');
 const dotenv = require('dotenv');
 const connectDB = require('../config/db');
@@ -16,17 +16,18 @@ const coffeeProducts = [
     description: 'Rich and aromatic Colombian coffee with notes of caramel and chocolate. Perfect for pour-over brewing.',
     price: 18.99,
     category: 'beans',
-    imageUrl: 'https://images.unsplash.com/photo-1511920170033-f839666039f2?w=600',
+    imageUrl: '/products/colombian-blend.jpg',
     countInStock: 25,
     rating: 4.8,
     numReviews: 120,
+    featured: true,
   },
   {
     name: 'Ethiopian Yirgacheffe',
     description: 'Floral and fruity Ethiopian coffee with bergamot and citrus notes. A specialty pour-over favorite.',
     price: 22.99,
     category: 'beans',
-    imageUrl: 'https://images.unsplash.com/photo-1525456674-705c1b9523c7?w=600',
+    imageUrl: '/products/yirgacheffe.jpg',
     countInStock: 15,
     rating: 4.9,
     numReviews: 89,
@@ -36,7 +37,7 @@ const coffeeProducts = [
     description: 'Bold and intense Italian-style roast, perfect for espresso. Dark chocolate and nutty flavors.',
     price: 14.99,
     category: 'ground',
-    imageUrl: 'https://images.unsplash.com/photo-1509794209302?w=800',
+    imageUrl: '/products/italian-roast.jpg',
     countInStock: 40,
     rating: 4.5,
     numReviews: 156,
@@ -46,7 +47,7 @@ const coffeeProducts = [
     description: 'Smooth and low-acid cold brew concentrate. Makes 8 servings. Ready to drink or dilute.',
     price: 12.99,
     category: 'ready-to-drink',
-    imageUrl: 'https://images.unsplash.com/photo-1517701650464-35fd3d32a8c3?w=600',
+    imageUrl: '/products/cold-brew.jpg',
     countInStock: 30,
     rating: 4.6,
     numReviews: 203,
@@ -56,7 +57,7 @@ const coffeeProducts = [
     description: 'Naturally flavored with real vanilla cream. Sweet and creamy without artificial additives.',
     price: 16.99,
     category: 'flavored',
-    imageUrl: 'https://images.unsplash.com/photo-1519177502-95fd58a4b011?w=600',
+    imageUrl: '/products/colombian-blend.jpg',
     countInStock: 20,
     rating: 4.4,
     numReviews: 78,
@@ -66,7 +67,7 @@ const coffeeProducts = [
     description: '100% caffeine-free Swiss Water Process decaf. Clean and balanced flavor profile.',
     price: 19.99,
     category: 'decaf',
-    imageUrl: 'https://images.unsplash.com/photo-1503023387215-9e14b296db44?w=600',
+    imageUrl: '/products/yirgacheffe.jpg',
     countInStock: 18,
     rating: 4.3,
     numReviews: 67,
@@ -76,7 +77,7 @@ const coffeeProducts = [
     description: 'Our signature dark roast for espresso enthusiasts. Full-bodied with intense cocoa notes.',
     price: 21.99,
     category: 'beans',
-    imageUrl: 'https://images.unsplash.com/photo-1511920170033-f839666039f2?w=600',
+    imageUrl: '/products/italian-roast.jpg',
     countInStock: 35,
     rating: 4.7,
     numReviews: 134,
@@ -86,7 +87,7 @@ const coffeeProducts = [
     description: 'Earthy and spicy Sumatran coffee with herbal undertones. Perfect for French press.',
     price: 24.99,
     category: 'single-origin',
-    imageUrl: 'https://images.unsplash.com/photo-1525456674-705c1b9523c7?w=600',
+    imageUrl: '/products/cold-brew.jpg',
     countInStock: 12,
     rating: 4.8,
     numReviews: 52,

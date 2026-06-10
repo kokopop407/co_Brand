@@ -1,9 +1,10 @@
-// src/components/ProductList.jsx
-// Fetches product data from the backend and displays a responsive grid
-
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { EmptyState, PageError, PageLoading } from './Feedback';
+import { getProductImage, getProductImageFallback } from '../utils/productImage';
+
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 export default function ProductList() {
   const [products, setProducts] = useState([]);
@@ -13,9 +14,7 @@ export default function ProductList() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const { data } = await axios.get(
-          `${process.env.REACT_APP_API_URL}/api/products`
-        );
+        const { data } = await axios.get(`${API_BASE}/api/products`);
         setProducts(data);
       } catch (err) {
         setError(
@@ -25,39 +24,38 @@ export default function ProductList() {
         setLoading(false);
       }
     };
+
     fetchProducts();
   }, []);
 
-  if (loading) return <p className="text-center">Loading products…</p>;
-  if (error) return <p className="text-center text-red-600">{error}</p>;
-
-  if (products.length === 0)
-    return <p className="text-center">No products found.</p>;
+  if (loading) return <PageLoading label="Loading products..." />;
+  if (error) return <PageError message={error} />;
+  if (products.length === 0) return <EmptyState>No products found.</EmptyState>;
 
   return (
-    <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid products">
       {products.map((product) => (
-        <div
-          key={product._id}
-          className="border rounded-lg p-4 flex flex-col"
-        >
-          {product.imageUrl && (
+        <article key={product._id} className="product-card">
+          {getProductImage(product) && (
             <img
-              src={product.imageUrl}
+              src={getProductImage(product)}
               alt={product.name}
-              className="h-48 w-full object-cover mb-4 rounded"
+              className="product-card__image"
+              onError={(event) => {
+                const fallback = getProductImageFallback(product.name);
+                if (fallback && event.currentTarget.src !== fallback) {
+                  event.currentTarget.src = fallback;
+                }
+              }}
             />
           )}
-          <h3 className="text-xl font-semibold mb-2">{product.name}</h3>
-          <p className="text-gray-700 flex-grow">{product.description}</p>
-          <p className="mt-2 font-bold">${product.price.toFixed(2)}</p>
-          <Link
-            to={`/product/${product._id}`}
-            className="mt-4 inline-block bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700 text-center"
-          >
+          <h3 className="product-card__title">{product.name}</h3>
+          <p className="product-card__description">{product.description}</p>
+          <p className="price">${product.price.toFixed(2)}</p>
+          <Link to={`/product/${product._id}`} className="button button--primary">
             View Details
           </Link>
-        </div>
+        </article>
       ))}
     </div>
   );

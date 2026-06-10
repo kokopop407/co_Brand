@@ -20,9 +20,12 @@ const protect = asyncHandler(async (req, res, next) => {
         process.env.JWT_SECRET || 'secretkey'
       );
       req.user = await User.findById(decoded.id).select('-password');
+      if (!req.user) {
+        res.status(401);
+        throw new Error('User not found');
+      }
       next();
     } catch (error) {
-      console.error(error);
       res.status(401);
       throw new Error('Not authorized, token failed');
     }

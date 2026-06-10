@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Premium Colombian Blend">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7e4cf"/>
+      <stop offset="55%" stop-color="#d7b08d"/>
+      <stop offset="100%" stop-color="#8b5e34"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="35%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fff7ef" stop-opacity=".7"/>
+      <stop offset="100%" stop-color="#fff7ef" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <ellipse cx="600" cy="760" rx="280" ry="52" fill="#5a3517" opacity=".18"/>
+  <circle cx="380" cy="210" r="220" fill="url(#shine)"/>
+  <g transform="translate(350 180)">
+    <rect x="90" y="90" width="320" height="420" rx="36" fill="#fffaf6"/>
+    <path d="M145 150h210c34 0 62 28 62 62v122c0 98-72 176-161 176H244c-89 0-161-78-161-176V212c0-34 28-62 62-62Z" fill="#f2d2b4"/>
+    <path d="M165 175h170c25 0 45 20 45 45v98c0 72-53 130-117 130h-26c-64 0-117-58-117-130v-98c0-25 20-45 45-45Z" fill="#8b5e34"/>
+    <ellipse cx="250" cy="390" rx="60" ry="42" fill="#4a2610"/>
+    <path d="M250 345c34 0 62 19 62 43s-28 43-62 43-62-19-62-43 28-43 62-43Z" fill="#6b3f1f"/>
+    <path d="M430 220h38c38 0 68 30 68 68s-30 68-68 68h-38" fill="none" stroke="#6b3f1f" stroke-width="22" stroke-linecap="round"/>
+    <path d="M165 185c44 12 84 18 119 18s75-6 121-18" fill="none" stroke="#fffaf6" stroke-width="12" opacity=".7"/>
+    <path d="M165 220c44 12 84 18 119 18s75-6 121-18" fill="none" stroke="#fffaf6" stroke-width="8" opacity=".45"/>
+  </g>
+</svg>

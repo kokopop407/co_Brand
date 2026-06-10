@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Vanilla Cream Flavored Coffee">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff5eb"/>
+      <stop offset="55%" stop-color="#e7c8b1"/>
+      <stop offset="100%" stop-color="#b07a57"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <ellipse cx="600" cy="760" rx="290" ry="54" fill="#8c5b3d" opacity=".16"/>
+  <g transform="translate(330 130)">
+    <rect x="100" y="110" width="340" height="450" rx="34" fill="#fffdf9"/>
+    <path d="M160 155h220c34 0 62 28 62 62v154c0 88-71 159-159 159h-26c-88 0-159-71-159-159V217c0-34 28-62 62-62Z" fill="#f4d9c6"/>
+    <path d="M170 174c42 16 88 24 140 24s99-8 151-24" fill="none" stroke="#fffdf9" stroke-width="14" opacity=".8"/>
+    <path d="M180 218c43 16 85 24 126 24s83-8 126-24" fill="none" stroke="#8b5e34" stroke-width="18" stroke-linecap="round"/>
+    <path d="M186 255c35 10 69 15 102 15s67-5 102-15" fill="none" stroke="#7a4a24" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="260" cy="415" rx="70" ry="46" fill="#6c3f1f"/>
+    <path d="M260 365c39 0 70 22 70 49s-31 49-70 49-70-22-70-49 31-49 70-49Z" fill="#9a6b44"/>
+    <path d="M448 248h42c38 0 68 30 68 68s-30 68-68 68h-42" fill="none" stroke="#b07a57" stroke-width="22" stroke-linecap="round"/>
+  </g>
+</svg>

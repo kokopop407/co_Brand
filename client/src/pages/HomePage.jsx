@@ -1,13 +1,15 @@
-// src/pages/HomePage.jsx
-// Displays a list of products (placeholder)
-
 import ProductList from '../components/ProductList';
 
 export default function HomePage() {
   return (
-    <div className="">
-      <h1 className="text-3xl font-bold mb-6 text-center">Welcome to the Coffee Shop</h1>
+    <section className="page-card">
+      <h1 className="section-title">Craft coffee, made simple.</h1>
+      <p className="muted" style={{ marginBottom: '24px' }}>
+        Explore carefully selected blends, modern brewing tools, and everyday essentials.
+      </p>
+      <div className="hero-orb hero-orb--left" aria-hidden="true" />
+      <div className="hero-orb hero-orb--right" aria-hidden="true" />
       <ProductList />
-    </div>
+    </section>
   );
 }

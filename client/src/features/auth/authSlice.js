@@ -1,62 +1,68 @@
-// src/features/auth/authSlice.js
-// Handles user login/registration state
-
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const AUTH_STORAGE_KEY = 'userInfo';
 
-// Async thunk for login
+const readStorage = () => {
+  try {
+    const value = localStorage.getItem(AUTH_STORAGE_KEY);
+    return value ? JSON.parse(value) : null;
+  } catch {
+    return null;
+  }
+};
+
+const persistUser = (userInfo) => {
+  try {
+    if (userInfo) {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userInfo));
+    } else {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+    }
+  } catch {
+    // ignore storage failures
+  }
+};
+
+const normalizeError = (error) =>
+  error.response?.data?.message || error.message || 'Something went wrong';
+
 export const login = createAsyncThunk(
   'auth/login',
   async ({ email, password }, { rejectWithValue }) => {
     try {
-      const { data } = await axios.post(`${API_URL}/auth/login`, {
+      const { data } = await axios.post(`${API_BASE}/api/auth/login`, {
         email,
         password,
       });
-      // Persist token locally
-      localStorage.setItem('userInfo', JSON.stringify(data));
+      persistUser(data);
       return data;
-    } catch (err) {
-      const message =
-        err.response && err.response.data.message
-          ? err.response.data.message
-          : err.message;
-      return rejectWithValue(message);
+    } catch (error) {
+      return rejectWithValue(normalizeError(error));
     }
   }
 );
 
-// Async thunk for registration
 export const register = createAsyncThunk(
   'auth/register',
   async ({ name, email, password }, { rejectWithValue }) => {
     try {
-      const { data } = await axios.post(`${API_URL}/auth/register`, {
+      const { data } = await axios.post(`${API_BASE}/api/auth/register`, {
         name,
         email,
         password,
       });
-      // Auto-login after registration
-      localStorage.setItem('userInfo', JSON.stringify(data));
+      persistUser(data);
       return data;
-    } catch (err) {
-      const message =
-        err.response && err.response.data.message
-          ? err.response.data.message
-          : err.message;
-      return rejectWithValue(message);
+    } catch (error) {
+      return rejectWithValue(normalizeError(error));
     }
   }
 );
 
-const userInfoFromStorage = localStorage.getItem('userInfo')
-  ? JSON.parse(localStorage.getItem('userInfo'))
-  : null;
-
 const initialState = {
-  userInfo: userInfoFromStorage,
+  userInfo: readStorage(),
   loading: false,
   error: null,
 };
@@ -67,7 +73,7 @@ const authSlice = createSlice({
   reducers: {
     logout(state) {
       state.userInfo = null;
-      localStorage.removeItem('userInfo');
+      persistUser(null);
     },
   },
   extraReducers: (builder) => {

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Decaf Swiss Water Process">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f5f7"/>
+      <stop offset="55%" stop-color="#cfd5dd"/>
+      <stop offset="100%" stop-color="#64707d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <ellipse cx="600" cy="760" rx="290" ry="54" fill="#3c4651" opacity=".18"/>
+  <g transform="translate(330 135)">
+    <rect x="110" y="100" width="320" height="440" rx="34" fill="#ffffff"/>
+    <path d="M166 152h208c32 0 58 26 58 58v144c0 86-70 156-156 156h-12c-86 0-156-70-156-156V210c0-32 26-58 58-58Z" fill="#dde5ee"/>
+    <path d="M182 195h176c22 0 40 18 40 40v84c0 62-50 112-112 112h-32c-62 0-112-50-112-112v-84c0-22 18-40 40-40Z" fill="#7c8b98"/>
+    <ellipse cx="256" cy="404" rx="68" ry="46" fill="#4c5661"/>
+    <path d="M256 355c37 0 68 22 68 49s-31 49-68 49-68-22-68-49 31-49 68-49Z" fill="#8b97a4"/>
+    <path d="M448 252h42c38 0 68 30 68 68s-30 68-68 68h-42" fill="none" stroke="#4c5661" stroke-width="22" stroke-linecap="round"/>
+    <path d="M210 305c26-24 50-36 70-36s44 12 70 36" fill="none" stroke="#ffffff" stroke-width="12" opacity=".7"/>
+  </g>
+</svg>

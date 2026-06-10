@@ -1,17 +1,18 @@
-// src/pages/ProductPage.jsx
-// Detailed view for a single product – fetches product data and lets the user add it to the cart
-
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useDispatch, useSelector } from 'react-redux';
+import { Link, useParams } from 'react-router-dom';
+import { toast } from 'react-hot-toast';
 import { addToCart } from '../features/cart/cartSlice';
+import { EmptyState, PageError, PageLoading } from '../components/Feedback';
+import { getProductImage, getProductImageFallback } from '../utils/productImage';
+
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 export default function ProductPage() {
   const { id } = useParams();
   const dispatch = useDispatch();
   const { userInfo } = useSelector((state) => state.auth);
-
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -20,26 +21,21 @@ export default function ProductPage() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const { data } = await axios.get(
-          `${process.env.REACT_APP_API_URL}/api/products/${id}`
-        );
+        const { data } = await axios.get(`${API_BASE}/api/products/${id}`);
         setProduct(data);
-      } catch (err) {
-        setError(
-          err.response?.data?.message || err.message || 'Failed to load product'
-        );
+      } catch (fetchError) {
+        setError(fetchError.response?.data?.message || fetchError.message || 'Failed to load product');
       } finally {
         setLoading(false);
       }
     };
+
     fetchProduct();
   }, [id]);
 
   const handleAddToCart = () => {
-    if (!userInfo) {
-      alert('Please log in to add items to the cart.');
-      return;
-    }
+    if (!userInfo || !product) return;
+
     dispatch(
       addToCart({
         product: product._id,
@@ -49,56 +45,51 @@ export default function ProductPage() {
         imageUrl: product.imageUrl,
       })
     );
-    alert('Item added to cart');
+    toast.success(`${product.name} added to cart`);
   };
 
-  if (loading) return <p className="text-center">Loading product…</p>;
-  if (error) return <p className="text-center text-red-600">{error}</p>;
-  if (!product) return null;
+  if (loading) return <PageLoading label="Loading product..." />;
+  if (error) return <PageError message={error} />;
+  if (!product) return <EmptyState>Product not found.</EmptyState>;
 
   return (
-    <div className="max-w-4xl mx-auto p-4 flex flex-col lg:flex-row space-y-6 lg:space-y-0 lg:space-x-8">
-      {product.imageUrl && (
+    <section className="page-card" style={{ display: 'grid', gap: '24px', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+      {getProductImage(product) && (
         <img
-          src={product.imageUrl}
+          src={getProductImage(product)}
           alt={product.name}
-          className="w-full lg:w-1/2 h-64 object-cover rounded"
+          className="product-card__image"
+          onError={(event) => {
+            const fallback = getProductImageFallback(product.name);
+            if (fallback && event.currentTarget.src !== fallback) {
+              event.currentTarget.src = fallback;
+            }
+          }}
         />
       )}
-      <div className="flex-1">
-        <h2 className="text-3xl font-bold mb-2">{product.name}</h2>
-        <p className="text-gray-700 mb-4">{product.description}</p>
-        <p className="text-xl font-semibold mb-2">
-          ${product.price.toFixed(2)}
-        </p>
-        <p className="mb-4">
-          Rating: {product.rating} ({product.numReviews} reviews)
-        </p>
-        <div className="flex items-center mb-4">
-          <label className="mr-2">Qty:</label>
-          <select
-            value={qty}
-            onChange={(e) => setQty(Number(e.target.value))}
-            className="border rounded p-1"
-          >
-            {[...Array(product.countInStock).keys()].map((x) => (
-              <option key={x + 1} value={x + 1}>
-                {x + 1}
-              </option>
+      <div>
+        <h2 className="section-title">{product.name}</h2>
+        <p className="muted">{product.description}</p>
+        <p className="price">${product.price.toFixed(2)}</p>
+        <p className="muted">Rating: {product.rating} · {product.numReviews} reviews</p>
+        <div className="form-group" style={{ maxWidth: '160px', marginTop: '16px' }}>
+          <label htmlFor="product-qty">Quantity</label>
+          <select id="product-qty" value={qty} onChange={(event) => setQty(Number(event.target.value))}>
+            {[...Array(product.countInStock).keys()].map((value) => (
+              <option key={value + 1} value={value + 1}>{value + 1}</option>
             ))}
           </select>
         </div>
-        <button
-          onClick={handleAddToCart}
-          disabled={product.countInStock === 0}
-          className="bg-indigo-600 text-white py-2 px-4 rounded hover:bg-indigo-700 disabled:opacity-50"
-        >
-          {product.countInStock === 0 ? 'Out of Stock' : 'Add to Cart'}
-        </button>
-        <Link to="/" className="block mt-4 text-blue-600 hover:underline">
-          ← Back to Products
-        </Link>
+        <div style={{ display: 'flex', gap: '12px', marginTop: '20px', flexWrap: 'wrap' }}>
+          <button type="button" className="button button--primary" onClick={handleAddToCart} disabled={product.countInStock === 0 || !userInfo}>
+            {product.countInStock === 0 ? 'Out of stock' : 'Add to cart'}
+          </button>
+          <Link to="/" className="button">
+            Back to products
+          </Link>
+        </div>
+        {!userInfo && <p className="muted" style={{ marginTop: '12px' }}>Log in to save items to your cart.</p>}
       </div>
-    </div>
+    </section>
   );
 }

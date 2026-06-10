@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Dark Roast Espresso Beans">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3ece3"/>
+      <stop offset="55%" stop-color="#b18a67"/>
+      <stop offset="100%" stop-color="#3d2416"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <ellipse cx="600" cy="760" rx="300" ry="54" fill="#21130b" opacity=".22"/>
+  <g transform="translate(320 145)">
+    <rect x="110" y="110" width="340" height="440" rx="34" fill="#fffaf5"/>
+    <path d="M166 170h228c30 0 54 24 54 54v134c0 92-75 167-167 167h-2c-92 0-167-75-167-167V224c0-30 24-54 54-54Z" fill="#4a2610"/>
+    <path d="M186 214c43 14 83 21 120 21s77-7 120-21" fill="none" stroke="#7a4a24" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="226" cy="320" r="54" fill="#2a160b"/>
+    <circle cx="300" cy="320" r="54" fill="#2a160b"/>
+    <circle cx="262" cy="385" r="54" fill="#2a160b"/>
+    <path d="M226 294c14 0 26 12 26 26s-12 26-26 26-26-12-26-26 12-26 26-26Zm74 0c14 0 26 12 26 26s-12 26-26 26-26-12-26-26 12-26 26-26Zm-37 65c14 0 26 12 26 26s-12 26-26 26-26-12-26-26 12-26 26-26Z" fill="#fff8f1" opacity=".18"/>
+    <path d="M448 252h42c38 0 68 30 68 68s-30 68-68 68h-42" fill="none" stroke="#4a2610" stroke-width="22" stroke-linecap="round"/>
+  </g>
+</svg>

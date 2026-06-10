@@ -1,9 +1,9 @@
-// src/pages/CartPage.jsx
-// Shopping cart page – displays cart items, allows quantity updates, and navigates to checkout
-
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { toast } from 'react-hot-toast';
 import { removeFromCart, updateQty } from '../features/cart/cartSlice';
+import { EmptyState } from '../components/Feedback';
+import { getProductImage, getProductImageFallback } from '../utils/productImage';
 
 export default function CartPage() {
   const dispatch = useDispatch();
@@ -12,70 +12,70 @@ export default function CartPage() {
   const handleQtyChange = (itemId, newQty) => {
     if (newQty < 1) return;
     dispatch(updateQty({ itemId, qty: newQty }));
-  };
-
-  const handleRemove = (itemId) => {
-    dispatch(removeFromCart(itemId));
+    toast.info('Cart quantity updated');
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-4">
-      <h2 className="text-2xl font-bold mb-6">Your Cart</h2>
+    <section className="page-card">
+      <h2 className="section-title">Your cart</h2>
       {cartItems.length === 0 ? (
-        <p>
-          Your cart is empty. <Link to="/" className="text-blue-600">Shop now</Link>
-        </p>
+        <EmptyState>
+          Your cart is empty. <Link to="/">Browse coffee</Link>
+        </EmptyState>
       ) : (
         <>
-          <div className="space-y-4">
+          <div className="grid" style={{ gap: '16px' }}>
             {cartItems.map((item) => (
-              <div
-                key={item.product}
-                className="flex items-center gap-4 border p-4 rounded"
-              >
-                {item.imageUrl && (
+              <article key={item.product} className="product-card" style={{ padding: '16px', flexDirection: 'row', alignItems: 'center', gap: '16px' }}>
+                {getProductImage(item) && (
                   <img
-                    src={item.imageUrl}
+                    src={getProductImage(item)}
                     alt={item.name}
-                    className="w-20 h-20 object-cover rounded"
+                    className="product-card__image"
+                    style={{ width: '96px', marginBottom: 0, flexShrink: 0 }}
+                    onError={(event) => {
+                      const fallback = getProductImageFallback(item.name);
+                      if (fallback && event.currentTarget.src !== fallback) {
+                        event.currentTarget.src = fallback;
+                      }
+                    }}
                   />
                 )}
-                <div className="flex-1">
-                  <h3 className="font-semibold">{item.name}</h3>
-                  <p className="text-gray-700">${item.price.toFixed(2)}</p>
+                <div style={{ flex: 1 }}>
+                  <h3 className="product-card__title">{item.name}</h3>
+                  <p className="muted">${item.price.toFixed(2)}</p>
                 </div>
-                <div className="flex items-center gap-2">
-                  <label className="text-sm">Qty:</label>
+                <div className="form-group" style={{ width: '96px', margin: 0 }}>
+                  <label htmlFor={`qty-${item.product}`} className="muted">Qty</label>
                   <input
+                    id={`qty-${item.product}`}
                     type="number"
                     min="1"
                     value={item.qty}
-                    onChange={(e) =>
-                      handleQtyChange(item.product, Number(e.target.value))
-                    }
-                    className="w-16 border px-1 py-1 rounded"
+                    onChange={(event) => handleQtyChange(item.product, Number(event.target.value))}
                   />
                 </div>
                 <button
-                  onClick={() => handleRemove(item.product)}
-                  className="text-red-600 hover:underline"
+                  type="button"
+                  className="button button--danger"
+                  onClick={() => {
+                    dispatch(removeFromCart(item.product));
+                    toast.success('Item removed from cart');
+                  }}
                 >
                   Remove
                 </button>
-              </div>
+              </article>
             ))}
           </div>
-          <div className="mt-6 border-t pt-4 flex justify-between items-center">
-            <span className="text-xl font-bold">Total: ${totalAmount.toFixed(2)}</span>
-            <Link
-              to="/checkout"
-              className="bg-indigo-600 text-white py-2 px-6 rounded hover:bg-indigo-700"
-            >
-              Proceed to Checkout
+          <div className="summary-card" style={{ marginTop: '20px', padding: '20px', display: 'flex', justifyContent: 'space-between', gap: '16px', alignItems: 'center' }}>
+            <strong>Total: ${totalAmount.toFixed(2)}</strong>
+            <Link to="/checkout" className="button button--primary">
+              Proceed to checkout
             </Link>
           </div>
         </>
       )}
-    </div>
+    </section>
   );
 }

@@ -13,10 +13,6 @@ const addOrderItems = asyncHandler(async (req, res) => {
     orderItems,
     shippingAddress,
     paymentMethod,
-    itemsPrice,
-    taxPrice,
-    shippingPrice,
-    totalPrice,
   } = req.body;
 
   if (!orderItems || orderItems.length === 0) {
@@ -24,9 +20,25 @@ const addOrderItems = asyncHandler(async (req, res) => {
     throw new Error('No order items');
   }
 
-  // Populate product details for each item (name, price, imageUrl)
+  if (
+    !shippingAddress?.name ||
+    !shippingAddress?.email ||
+    !shippingAddress?.address ||
+    !shippingAddress?.city ||
+    !shippingAddress?.postalCode ||
+    !shippingAddress?.country ||
+    !paymentMethod
+  ) {
+    res.status(400);
+    throw new Error('Missing checkout information');
+  }
+
   const detailedItems = await Promise.all(
     orderItems.map(async (item) => {
+      if (!item.product || !item.qty) {
+        throw new Error('Invalid order item');
+      }
+
       const product = await Product.findById(item.product);
       if (!product) {
         throw new Error(`Product not found: ${item.product}`);
@@ -40,6 +52,13 @@ const addOrderItems = asyncHandler(async (req, res) => {
       };
     })
   );
+
+  const itemsPrice = Number(
+    detailedItems.reduce((sum, item) => sum + item.price * item.qty, 0).toFixed(2)
+  );
+  const shippingPrice = itemsPrice > 75 ? 0 : 5;
+  const taxPrice = Number((itemsPrice * 0.15).toFixed(2));
+  const totalPrice = Number((itemsPrice + shippingPrice + taxPrice).toFixed(2));
 
   const order = new Order({
     user: req.user._id,
@@ -106,6 +125,11 @@ const updateOrderToPaid = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);
 
   if (order) {
+    if (order.user.toString() !== req.user._id.toString() && !req.user.isAdmin) {
+      res.status(403);
+      throw new Error('Not authorized to update this order');
+    }
+
     order.isPaid = true;
     order.paidAt = Date.now();
     order.paymentResult = {

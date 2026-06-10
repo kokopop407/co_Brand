@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Ethiopian Yirgacheffe">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f0e7"/>
+      <stop offset="55%" stop-color="#d8c1a4"/>
+      <stop offset="100%" stop-color="#7a5f4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <ellipse cx="600" cy="770" rx="300" ry="58" fill="#4a372a" opacity=".18"/>
+  <g transform="translate(320 150)">
+    <rect x="110" y="120" width="340" height="430" rx="36" fill="#fff8f1"/>
+    <path d="M180 165h200c32 0 58 26 58 58v132c0 95-70 172-156 172h-4c-86 0-156-77-156-172V223c0-32 26-58 58-58Z" fill="#f6dfcf"/>
+    <path d="M175 178c25 30 53 55 85 74 35 20 79 30 128 30" fill="none" stroke="#8b5e34" stroke-width="18" stroke-linecap="round"/>
+    <path d="M160 255c52 26 106 39 160 39s108-13 160-39" fill="none" stroke="#6b3f1f" stroke-width="34" stroke-linecap="round"/>
+    <ellipse cx="240" cy="420" rx="70" ry="46" fill="#53301c"/>
+    <path d="M240 370c39 0 70 22 70 49s-31 49-70 49-70-22-70-49 31-49 70-49Z" fill="#7a4a24"/>
+    <path d="M455 262h44c38 0 68 30 68 68s-30 68-68 68h-44" fill="none" stroke="#8b5e34" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="210" cy="236" r="12" fill="#fff8f1" opacity=".8"/>
+    <circle cx="290" cy="205" r="12" fill="#fff8f1" opacity=".8"/>
+    <circle cx="335" cy="270" r="12" fill="#fff8f1" opacity=".8"/>
+  </g>
+</svg>
